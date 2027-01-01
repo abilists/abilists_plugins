@@ -1,7 +1,8 @@
 
 	<link href="${configBean.contextPath?if_exists}/static/apps/img/favicon.ico" rel="shortcut icon" />
-	<link href="${configBean.contextPath?if_exists}/static/apps/lib/bootstrap-3.4.1/css/bootstrap.min.css" rel="stylesheet" >
-    <link href="${configBean.contextPath?if_exists}/static/apps/lib/bootstrap-3.4.1/css/bootstrap-theme.min.css" rel="stylesheet">
+	<link href="${configBean.contextPath?if_exists}/static/apps/lib/bootstrap-5.3.8/css/bootstrap.min.css" rel="stylesheet" >
+	<link href="${configBean.contextPath?if_exists}/static/apps/lib/glyphicons/css/glyphicons.css" rel="stylesheet">
+	<link href="${configBean.contextPath?if_exists}/static/apps/css/bootstrap5-compat.css?20261229x" rel="stylesheet">
 
     <link href="${configBean.contextPath?if_exists}/static/apps/lib/custom-bootstrap/css/custom-bootstrap.css?201706212181" rel="stylesheet">
 	<link href="${configBean.contextPath?if_exists}/static/apps/css/abilists.css?201706212232" rel="stylesheet">

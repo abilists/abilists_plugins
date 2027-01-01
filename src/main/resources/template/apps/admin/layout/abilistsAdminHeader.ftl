@@ -3,7 +3,6 @@
 
     <#include "/apps/common/headerCss.ftl"/>
 
-    <link href="${configBean.contextPath?if_exists}/static/apps/lib/jquery-ui-1.12.1/jquery-ui.css" rel="stylesheet">
     <link href="${configBean.contextPath?if_exists}/static/apps/lib/metisMenu/metisMenu.min.css" rel="stylesheet">
     <link href="${configBean.contextPath?if_exists}/static/apps/css/admin/sb-admin-2.css" rel="stylesheet">
     <link href="${configBean.contextPath?if_exists}/static/apps/lib/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet">

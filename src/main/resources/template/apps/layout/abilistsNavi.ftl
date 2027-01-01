@@ -1,9 +1,9 @@
 <#import "/spring.ftl" as spring/>
 	<!-- Static navbar -->
-    <nav id="myNavbar" class="navbar navbar-default navbar-static-top" style="position: fixed; width: 100%;">
+    <nav id="myNavbar" class="navbar navbar-expand-md navbar-default navbar-static-top" style="position: fixed; width: 100%;">
       <div class="container">
         <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+          <button type="button" class="navbar-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#navbar" aria-expanded="false" aria-controls="navbar">
             <span class="sr-only">Toggle navigation</span>
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
@@ -20,7 +20,7 @@
             	<li <#if model??><#if model.navi??><#if model.navi == "profile">class="active"</#if></#if></#if>><a href="${configBean.contextPath?if_exists}/profile"><@spring.message "navi.title.profile"/></a></li>
             	<li <#if model??><#if model.navi??><#if model.navi == "works">class="active"</#if></#if></#if>><a href="${configBean.contextPath?if_exists}/works"><@spring.message "navi.title.works"/></a></li>
                 <li class="dropdown<#if model??><#if model.navi??><#if model.navi == 'plugins'> active</#if></#if></#if>">
-	              <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="color: #586b92; font-weight: bold;" role="button" aria-haspopup="true" aria-expanded="false"> <@spring.message "plugins.navi.title"/> <span class="glyphicon glyphicon-plus"></span> <span class="caret"></span></a>
+	              <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" style="color: #586b92; font-weight: bold;" role="button" aria-haspopup="true" aria-expanded="false"> <@spring.message "plugins.navi.title"/> <span class="glyphicon glyphicon-plus"></span> <span class="caret"></span></a>
 	              <ul class="dropdown-menu">
 	                <li <#if model??><#if model.navi??><#if model.navi == "plugins">class="active"</#if></#if></#if>><a href="${configBean.contextPath?if_exists}/plugins"><span class="glyphicon glyphicon-plus-sign" aria-hidden="true"></span> <@spring.message "plugins.navi.title"/></a></li>
 	                <#if model??>

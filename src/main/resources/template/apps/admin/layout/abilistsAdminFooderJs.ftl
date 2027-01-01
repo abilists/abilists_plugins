@@ -1,7 +1,7 @@
 
 	<script type="text/javascript">
 	window.onload = function() {
-		$('#loading').hide();
+		hideEl('loading');
 	}
 	/* Show the complete message to save.*/
 	var ecompany = document.getElementById("completeId");
