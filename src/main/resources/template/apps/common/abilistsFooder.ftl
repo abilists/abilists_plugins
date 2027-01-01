@@ -1,7 +1,7 @@
 
 	<script type="text/javascript">
 	window.onload = function() {
-		$('#loading').hide();
+		hideEl('loading');
 	}
 	/* Show the complete message to save.*/
 	var ecompany = document.getElementById("completeId");
@@ -77,27 +77,42 @@
 		}
 	}
 
-	$notifications = $('.notifications')
-
 	function notify(text) {
-		var $notification = $('<li />').css({left: 320, 'background': '#777777'});
-		$notiA = $('<a />', {href: '${configBean.contextPath?if_exists}/abilists'}).text('<@spring.message "posts.link.new.title"/>').css({'color': '#ffffff'});
-		$badgeSpan = $('<span />', {class: 'badge'}).text(text).css({'background-color': '#ff0000'});
-		$notiA.append($badgeSpan);
-		$notification.append($notiA);
-	    $notifications.append($notification);
+		var notifications = document.querySelector('.notifications');
+		if (!notifications) {
+			return;
+		}
+		var notification = document.createElement('li');
+		notification.style.left = '320px';
+		notification.style.background = '#777777';
+		var notiA = document.createElement('a');
+		notiA.href = '${configBean.contextPath?if_exists}/abilists';
+		notiA.textContent = '<@spring.message "posts.link.new.title"/>';
+		notiA.style.color = '#ffffff';
+		var badgeSpan = document.createElement('span');
+		badgeSpan.className = 'badge';
+		badgeSpan.textContent = text;
+		badgeSpan.style.backgroundColor = '#ff0000';
+		notiA.appendChild(badgeSpan);
+		notification.appendChild(notiA);
+		notifications.appendChild(notification);
 
-	    $notification.animate({
-	      left: 0
-	    }, 300, function() {
-	      $(this).delay(60000).animate({
-	        left: 320
-	      }, 200, function() {
-	        $(this).slideUp(200, function() {
-	          $(this).remove()
-	        })
-	      })
-	    })
+		setTimeout(function() {
+			notification.style.transition = 'left 300ms';
+			notification.style.left = '0px';
+		}, 10);
+		setTimeout(function() {
+			notification.style.transition = 'left 200ms';
+			notification.style.left = '320px';
+			setTimeout(function() {
+				slideUpEl(notification, 200);
+				setTimeout(function() {
+					if (notification.parentNode) {
+						notification.parentNode.removeChild(notification);
+					}
+				}, 200);
+			}, 200);
+		}, 60000);
 	}
 
 	setInterval(function () {

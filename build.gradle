@@ -17,7 +17,7 @@ repositories {
 //	}
 }
 
-version = '0.1.1'
+version = '0.1.2'
 
 // gradle publish
 publishing {
@@ -55,7 +55,7 @@ ext {
 	slf4jVersion = '2.0.7'
 	tomcatVersion = '9.0.68'
 	
-	baseVersion = '0.2.8'
+	baseCoreVersion = '0.3.0'
 	springVersion = '5.3.39'
 	springSecrityVersion = '5.7.4'
 }
@@ -66,7 +66,7 @@ dependencies {
 	runtimeOnly "org.slf4j:jcl-over-slf4j:" + slf4jVersion
 	implementation 'ch.qos.logback:logback-core:' + logbackVersion
 	implementation 'ch.qos.logback:logback-classic:' + logbackVersion
-	implementation 'base.core:base-core:' + baseVersion
+	implementation 'base.core:base-core:' + baseCoreVersion
 
 	implementation "org.mybatis:mybatis:3.5.19"
 	implementation "org.mybatis:mybatis-spring:2.1.2"
@@ -75,9 +75,31 @@ dependencies {
 	implementation 'org.springframework:spring-context:' + springVersion
 
 	compileOnly 'org.apache.tomcat:tomcat-servlet-api:' + tomcatVersion
-	compileOnly 'org.apache.tomcat:tomcat-catalina:' + tomcatVersion
 
+	testImplementation 'javax.servlet:javax.servlet-api:4.0.1'
 	testImplementation "junit:junit:4.12"
+}
+
+jar {
+    manifest {
+        attributes (
+        	'Specification-Title': 'abilists_plugins.jar',
+        	'Specification-Version': version,
+        	'Specification-Vendor': 'Softfran Tech, Inc.',
+        	'Built-By': System.properties['user.name'],
+        	'Build-Timestamp': new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ").format(new Date()),
+        	'Created-By': "Gradle ${gradle.gradleVersion}",
+        	'Build-Jdk': "${System.properties['java.version']}",
+        	'Implementation-Title': 'abilists plugins', 
+        	'Implementation-Version': version, 
+        	'Class-Path': configurations.compileClasspath.files.collect { "deps/$it.name" }.join(' ')
+        )
+    }
+	exclude ("spring/**")
+	exclude ("properties/**")
+	exclude ("template/**")
+	exclude ("**.xml")
+	exclude ("**.properties")
 }
 
 // $ gradle -b ./devbuild.gradle buildJar
@@ -85,7 +107,7 @@ dependencies {
 task buildJar {
 	copy {
 		from "build/libs/abilists_plugins-" + version + ".jar"
-		into "${System.getProperty( 'user.dir' )}" + "/../plugin_sample/libs"
+		into "${System.getProperty( 'user.dir' )}" + "/../abilists_client/libs"
 		include '**/*.jar'
 	}
 }

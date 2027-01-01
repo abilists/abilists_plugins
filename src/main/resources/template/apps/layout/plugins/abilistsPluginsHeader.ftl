@@ -1,8 +1,6 @@
 	<head>
 	<#include "/apps/common/header.ftl"/>
 
-    <link rel="stylesheet" href="${configBean.contextPath?if_exists}/static/apps/lib/jquery-ui-1.12.1/jquery-ui.min.css?2017110107">
-
 	<!-- Custom styles for this template -->
 	<#include "/apps/common/headerCss.ftl"/>
 

@@ -14,7 +14,7 @@ repositories {
     jcenter()
 }
 
-version = '0.1.1'
+version = '0.1.2'
 
 // gradle publish
 publishing {
@@ -67,7 +67,7 @@ dependencies {
 	implementation 'org.springframework:spring-webmvc:' + springVersion
 	implementation 'org.springframework:spring-context:' + springVersion
 	compileOnly "org.apache.tomcat:tomcat-servlet-api:9.0.68"
-	implementation "base.core:base-core:0.2.8"
+	implementation "base.core:base-core:0.3.0"
 
 	testImplementation 'javax.servlet:javax.servlet-api:4.0.1'
 	testImplementation "junit:junit:4.12"
