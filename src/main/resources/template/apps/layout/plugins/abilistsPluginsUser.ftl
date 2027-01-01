@@ -1,5 +1,5 @@
 <#import "/spring.ftl" as spring/>
-<link rel="stylesheet" href="${configBean.contextPath?if_exists}/static/apps/css/abilists/ad.css?2017102207">
+<link rel="stylesheet" href="${configBean.contextPath?if_exists}${staticAsset('/static/apps/css/abilists/ad.css')}">
 <style>
 	.plugins-box {
 		list-style: none; 

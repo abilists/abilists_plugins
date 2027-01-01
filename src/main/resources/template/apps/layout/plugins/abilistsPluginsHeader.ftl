@@ -5,11 +5,11 @@
 	<#include "/apps/common/headerCss.ftl"/>
 
 	<!-- For Table -->
-	<link href="${configBean.contextPath?if_exists}/static/apps/css/button.css?201706212172" rel="stylesheet">
-	<link href="${configBean.contextPath?if_exists}/static/apps/css/form.css?2017110108" rel="stylesheet">
-	<link href="${configBean.contextPath?if_exists}/static/apps/css/image/thumbnail.css?201706212168" rel="stylesheet">
-	<link href="${configBean.contextPath?if_exists}/static/apps/css/abilists/ad.css?2017102209" rel="stylesheet" >
-	<link href="${configBean.contextPath?if_exists}/static/apps/css/mobile.css?20170848" rel="stylesheet" >
+	<link href="${configBean.contextPath?if_exists}${staticAsset('/static/apps/css/button.css')}" rel="stylesheet">
+	<link href="${configBean.contextPath?if_exists}${staticAsset('/static/apps/css/form.css')}" rel="stylesheet">
+	<link href="${configBean.contextPath?if_exists}${staticAsset('/static/apps/css/image/thumbnail.css')}" rel="stylesheet">
+	<link href="${configBean.contextPath?if_exists}${staticAsset('/static/apps/css/abilists/ad.css')}" rel="stylesheet" >
+	<link href="${configBean.contextPath?if_exists}${staticAsset('/static/apps/css/mobile.css')}" rel="stylesheet" >
 
 
 	</head>
